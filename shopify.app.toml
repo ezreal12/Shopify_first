@@ -1,0 +1,32 @@
+# Shopify App Configuration
+# This file is required for the Shopify CLI
+
+scopes = "write_products,read_products,write_orders,read_orders,read_customers,write_customers,write_inventory,read_inventory"
+
+# Webhooks Configuration (GDPR Compliance - CRITICAL)
+[webhooks]
+# GDPR: Customer Redact (48-hour deadline)
+"customers/redact" = "https://your-app-url.com/webhooks/customers-redact"
+# GDPR: Shop Redact (48-hour deadline when app is uninstalled)
+"shop/redact" = "https://your-app-url.com/webhooks/shop-redact"
+# GDPR: Customer Data Request (30-day deadline)
+"customers/data_request" = "https://your-app-url.com/webhooks/customers-data-request"
+# Optional: App installation tracking
+# "app/installed" = "https://your-app-url.com/webhooks/app-installed"
+# "app/uninstalled" = "https://your-app-url.com/webhooks/app-uninstalled"
+
+# App info
+name = "Shopify First"
+description = "A Shopify app with GDPR compliance, product management, and order tracking"
+
+# Preferred build system
+build_system = "remix"
+
+# API version (2025-01 is the latest stable)
+# Shopify automatically routes API calls to this version
+api_version = "2025-01"
+
+# App metadata
+handle = "shopify-first"
+title = "Shopify First App"
+category = "apps"
